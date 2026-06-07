@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stashe — Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2B8FBF;
+      --blue-dark: #1A6A96;
+      --blue-light: #E8F4FA;
+      --blue-mid: #C5E0EF;
+      --dark: #0D1117;
+      --mid: #3A4A5C;
+      --muted: #7A8A9A;
+      --border: #D8E8F0;
+      --white: #FFFFFF;
+      --off-white: #F6FAFC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--blue);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-mark svg { width: 20px; height: 20px; }
+
+    .nav-wordmark {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-wordmark span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-dark) !important; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0D1117 0%, #1A3A52 60%, #2B8FBF 100%);
+      padding: 100px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(43,143,191,0.2);
+      filter: blur(60px);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(43,143,191,0.15);
+      filter: blur(40px);
+    }
+
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--blue);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      color: white;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span { color: var(--blue); }
+
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.6);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 72px 40px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    section h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -0.8px;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .section-intro {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ── FAQ ── */
+    .faq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover { border-color: var(--blue-mid); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-q:hover { color: var(--blue); }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: var(--blue);
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--blue);
+      color: white;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s;
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .faq-a-inner {
+      padding: 0 20px 18px;
+    }
+
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--dark) 0%, #1A3A52 100%);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: rgba(43,143,191,0.2);
+      filter: blur(30px);
+    }
+
+    .contact-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,0.55);
+      font-size: 15px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s;
+    }
+
+    .contact-email:hover { background: var(--blue-dark); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ── LEGAL ── */
+    .legal-content h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 32px 0 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .legal-content h3:first-child { margin-top: 0; }
+
+    .legal-content p {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .legal-content ul {
+      margin: 8px 0 12px 20px;
+    }
+
+    .legal-content ul li {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+
+    .legal-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .legal-tab {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .legal-tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    .legal-panel { display: none; }
+    .legal-panel.active { display: block; }
+
+    .date-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--blue);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-wordmark {
+      font-size: 16px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .footer-wordmark span { color: var(--blue); }
+
+    footer p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--blue); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 56px; }
+      section { padding: 52px 24px; }
+      .contact-card { padding: 36px 24px; }
+      footer { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="3" y="16" font-family="sans-serif" font-size="15" font-weight="900" fill="white">S</text>
+      </svg>
+    </div>
+    <span class="nav-wordmark">stashe<span>.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#legal">Legal</a></li>
+    <li><a href="mailto:hellostashe@gmail.com" class="nav-cta">Get Help</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-icon">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <text x="5" y="27" font-family="sans-serif" font-size="26" font-weight="900" fill="white">S</text>
+      <circle cx="30" cy="27" r="3.5" fill="white"/>
+    </svg>
+  </div>
+  <h1>How can we<br><span>help you?</span></h1>
+  <p>Support for Stashe — the app that helps you find anything, anywhere in your home.</p>
+  <a href="mailto:hellostashe@gmail.com" class="hero-btn">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="white" stroke-width="1.5"/><path d="M1 5l7 5 7-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Email Support
+  </a>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-tag">FAQ</div>
+  <h2>Frequently asked questions</h2>
+  <p class="section-intro">Answers to the most common questions about Stashe.</p>
+
+  <div class="faq-grid">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What is Stashe?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Stashe is a home storage organisation app for iOS. It lets you track where everything is — across all your locations like garages, sheds, spare rooms and more. Add locations, create boxes within them, and catalogue the items inside so you can find anything instantly.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I add a new location?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Tap the + button in the bottom navigation bar and select "New Location". Give it a name (e.g. Garage, Garden Shed, Spare Room), choose an emoji icon, and add an optional description. Once created, you can add boxes within that location.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I add items to a box?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Open a location, tap on a box, then tap "Add Item". You can name the item, add a description, quantity, and any notes about where exactly it is within the box. Items are then searchable from the Search tab across all your locations and boxes.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How does the search work?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">The Search tab lets you search across all your items by keyword. You can filter by location, box, or quantity to narrow results. Tap any result to see exactly which box and location the item is in.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is my data backed up?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Yes. Your data is securely stored and synced to your account so it's available across devices and won't be lost if you delete and reinstall the app. Make sure you're signed in to keep your data backed up.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What does the subscription include?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Stashe offers a free tier with basic functionality. The premium subscription unlocks unlimited locations, unlimited boxes, unlimited items, and priority support. Subscriptions are billed monthly or yearly and can be managed or cancelled at any time through your Apple ID settings.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I cancel my subscription?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Go to Settings on your iPhone → tap your name → Subscriptions → find Stashe and tap Cancel Subscription. You'll retain access until the end of your current billing period. Alternatively, email us at hellostashe@gmail.com and we can assist.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I delete my account?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">To request account deletion, email us at hellostashe@gmail.com with the subject line "Delete My Account". We'll process your request within 7 days. Note that deleting your account will permanently remove all your locations, boxes, and item data.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        I found a bug — how do I report it?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Email us at hellostashe@gmail.com with a description of the issue, what you were doing when it happened, and your iOS version. Screenshots or screen recordings are really helpful. We take all bug reports seriously and aim to respond within 2 business days.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <h2>Still need help?</h2>
+  <p class="section-intro">We're here for any questions not covered above.</p>
+
+  <div class="contact-card">
+    <h3>Get in touch</h3>
+    <p>We aim to respond to all support requests within 2 business days.</p>
+    <a href="mailto:hellostashe@gmail.com" class="contact-email">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="white" stroke-width="1.5"/><path d="M1 5l7 5 7-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      hellostashe@gmail.com
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LEGAL -->
+<section id="legal">
+  <div class="section-tag">Legal</div>
+  <h2>Privacy &amp; Terms</h2>
+  <p class="section-intro">Our privacy policy and terms of use for Stashe.</p>
+
+  <div class="legal-tabs">
+    <button class="legal-tab active" onclick="switchTab(this, 'privacy')">Privacy Policy</button>
+    <button class="legal-tab" onclick="switchTab(this, 'terms')">Terms of Use</button>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="legal-panel active" id="privacy">
+    <div class="date-badge">Effective: 7 June 2026</div>
+    <div class="legal-content">
+
+      <h3>1. Overview</h3>
+      <p>Stashe ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use the Stashe iOS application and website at stasheapp.com.</p>
+
+      <h3>2. Information We Collect</h3>
+      <p>We collect the following types of information:</p>
+      <ul>
+        <li><strong>Account information:</strong> When you create an account, we collect your name and email address.</li>
+        <li><strong>User content:</strong> The locations, boxes, and items you create within the app.</li>
+        <li><strong>Usage data:</strong> Anonymous data about how you use the app to help us improve it, including crash reports and feature usage.</li>
+        <li><strong>Device information:</strong> iOS version, device model, and app version for troubleshooting purposes.</li>
+      </ul>
+
+      <h3>3. How We Use Your Information</h3>
+      <p>We use your information to:</p>
+      <ul>
+        <li>Provide and maintain the Stashe app and your account</li>
+        <li>Sync your data securely across devices</li>
+        <li>Send important account and service notifications</li>
+        <li>Improve the app based on usage patterns</li>
+        <li>Respond to your support requests</li>
+        <li>Process subscription payments via Apple's in-app purchase system</li>
+      </ul>
+
+      <h3>4. Data Storage and Security</h3>
+      <p>Your data is stored securely. We use industry-standard encryption for data in transit and at rest. We do not sell your personal data to third parties. Payment processing is handled entirely by Apple and we do not store your payment information.</p>
+
+      <h3>5. Sign in with Apple</h3>
+      <p>Stashe supports Sign in with Apple, which allows you to create an account while keeping your email address private from us if you choose. When using Sign in with Apple, Apple may provide us with a relay email address. We only collect the data necessary to provide our service.</p>
+
+      <h3>6. Third-Party Services</h3>
+      <p>Stashe uses the following third-party services:</p>
+      <ul>
+        <li><strong>Apple In-App Purchases:</strong> For processing subscriptions. Subject to Apple's Privacy Policy.</li>
+        <li><strong>Analytics:</strong> Anonymous, aggregated usage data to help improve the app. No personally identifiable information is shared.</li>
+      </ul>
+
+      <h3>7. Data Retention</h3>
+      <p>We retain your data for as long as your account is active. If you delete your account, we will permanently delete your data within 7 days, except where we are required to retain it for legal purposes.</p>
+
+      <h3>8. Your Rights</h3>
+      <p>You have the right to:</p>
+      <ul>
+        <li>Access the personal data we hold about you</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your account and data</li>
+        <li>Export your data</li>
+      </ul>
+      <p>To exercise any of these rights, contact us at hellostashe@gmail.com.</p>
+
+      <h3>9. Children's Privacy</h3>
+      <p>Stashe is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us immediately.</p>
+
+      <h3>10. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. We will notify you of any significant changes via the app or email. Your continued use of Stashe after changes constitutes acceptance of the updated policy.</p>
+
+      <h3>11. Contact</h3>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:hellostashe@gmail.com" style="color:var(--blue)">hellostashe@gmail.com</a>.</p>
+
+    </div>
+  </div>
+
+  <!-- TERMS OF USE -->
+  <div class="legal-panel" id="terms">
+    <div class="date-badge">Effective: 7 June 2026</div>
+    <div class="legal-content">
+
+      <h3>1. Acceptance of Terms</h3>
+      <p>By downloading, installing, or using the Stashe application ("App"), you agree to be bound by these Terms of Use. If you do not agree to these terms, do not use the App.</p>
+
+      <h3>2. Description of Service</h3>
+      <p>Stashe is a home storage organisation application that allows users to track locations, boxes, and items within their home. The App is available on iOS devices via the Apple App Store.</p>
+
+      <h3>3. Account Registration</h3>
+      <p>To use Stashe, you must create an account using a valid email address or Sign in with Apple. You are responsible for maintaining the security of your account and for all activity that occurs under your account. You must notify us immediately at hellostashe@gmail.com of any unauthorised use of your account.</p>
+
+      <h3>4. Subscriptions and Payments</h3>
+      <p>Stashe offers both free and premium subscription tiers.</p>
+      <ul>
+        <li><strong>Free tier:</strong> Access to basic features with limitations on the number of locations, boxes, and items.</li>
+        <li><strong>Premium subscription:</strong> Unlimited access to all features, billed monthly or annually.</li>
+      </ul>
+      <p>All payments are processed through Apple's in-app purchase system. Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current billing period. You can manage and cancel your subscription at any time through your Apple ID account settings. No refunds are provided for partial subscription periods except as required by applicable law.</p>
+
+      <h3>5. User Content</h3>
+      <p>You retain ownership of all content you create within Stashe (locations, boxes, items, notes). By using the App, you grant us a limited licence to store and process your content solely for the purpose of providing the service to you. We will never share your content with third parties without your consent.</p>
+
+      <h3>6. Acceptable Use</h3>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use the App for any unlawful purpose</li>
+        <li>Attempt to reverse engineer, hack, or compromise the App or its servers</li>
+        <li>Use the App in any way that could damage or impair its operation</li>
+        <li>Create multiple accounts to circumvent free tier limitations</li>
+      </ul>
+
+      <h3>7. Intellectual Property</h3>
+      <p>The Stashe name, logo, app design, and all related intellectual property are owned by us. Nothing in these Terms grants you any right to use our trademarks, logos, or other intellectual property without our prior written consent.</p>
+
+      <h3>8. Disclaimer of Warranties</h3>
+      <p>Stashe is provided "as is" without warranties of any kind, either express or implied. We do not warrant that the App will be uninterrupted, error-free, or free of viruses or other harmful components. Your use of the App is at your sole risk.</p>
+
+      <h3>9. Limitation of Liability</h3>
+      <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the App, even if we have been advised of the possibility of such damages.</p>
+
+      <h3>10. Termination</h3>
+      <p>We reserve the right to suspend or terminate your account at any time for violation of these Terms. You may delete your account at any time by contacting us at hellostashe@gmail.com. Upon termination, your right to use the App ceases immediately.</p>
+
+      <h3>11. Governing Law</h3>
+      <p>These Terms are governed by and construed in accordance with the laws of New Zealand. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts of New Zealand.</p>
+
+      <h3>12. Changes to Terms</h3>
+      <p>We may update these Terms from time to time. We will notify you of material changes via the App or email. Continued use of the App after changes take effect constitutes acceptance of the updated Terms.</p>
+
+      <h3>13. Contact</h3>
+      <p>For questions about these Terms, contact us at <a href="mailto:hellostashe@gmail.com" style="color:var(--blue)">hellostashe@gmail.com</a>.</p>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <text x="2" y="13" font-family="sans-serif" font-size="12" font-weight="900" fill="white">S</text>
+      </svg>
+    </div>
+    <span class="footer-wordmark">stashe<span>.</span></span>
+  </div>
+  <p style="margin-bottom:8px">
+    <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+    <a href="#contact">Contact</a> &nbsp;·&nbsp;
+    <a href="#legal">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#legal">Terms of Use</a>
+  </p>
+  <p>&copy; 2026 Stashe. All rights reserved. &nbsp;·&nbsp; stasheapp.com</p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function switchTab(btn, panelId) {
+    document.querySelectorAll('.legal-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.legal-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
